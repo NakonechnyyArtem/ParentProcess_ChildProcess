@@ -1,0 +1,14 @@
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\bin\Debug\ChildProcess.exe.config
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\bin\Debug\ChildProcess.exe
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\bin\Debug\ChildProcess.pdb
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\MainWindow.baml
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\MainWindow.g.cs
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\App.g.cs
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess_MarkupCompile.cache
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.g.resources
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.Properties.Resources.resources
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.csproj.GenerateResource.cache
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.csproj.CoreCompileInputs.cache
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.exe
+C:\Users\user\Desktop\Top\Systems programming\ChildProcess\ChildProcess\obj\Debug\ChildProcess.pdb

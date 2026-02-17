@@ -1,0 +1,150 @@
+﻿<Window x:Class="ParentProcess.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Родительский процесс" Height="600" Width="650"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="Border">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="CornerRadius" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   Text="Управление дочерним процессом" 
+                   FontSize="22" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <!-- Информация о текущем процессе -->
+        <Border Grid.Row="1" Background="#E3F2FD" BorderBrush="#2196F3" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Текущий процесс (родительский)" 
+                           FontSize="16" FontWeight="SemiBold" 
+                           Foreground="#1976D2" Margin="0,0,0,10"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Process ID:" 
+                               FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="ParentProcessIdTextBlock" 
+                               Text="0" Foreground="#1976D2" FontSize="18" FontWeight="Bold"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Имя процесса:" 
+                               FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ParentProcessNameTextBlock" 
+                               Text="ParentProcess.exe"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Информация о дочернем процессе -->
+        <Border Grid.Row="2" Background="#FFF3E0" BorderBrush="#FF9800" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Дочерний процесс" 
+                           FontSize="16" FontWeight="SemiBold" 
+                           Foreground="#F57C00" Margin="0,0,0,10"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Process ID:" 
+                               FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="ChildProcessIdTextBlock" 
+                               Text="Не запущен" Foreground="#F57C00" FontSize="18" FontWeight="Bold"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Состояние:" 
+                               FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ChildProcessStatusTextBlock" 
+                               Text="Остановлен" Foreground="Gray"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Время запуска:" 
+                               FontWeight="Bold" Margin="0,0,10,5"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="ChildProcessStartTimeTextBlock" 
+                               Text="-"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+            <Button x:Name="StartChildButton" 
+            Width="280" 
+            Height="55"
+            Background="#4CAF50" 
+            Foreground="White" 
+            FontWeight="Bold"
+            FontSize="15"
+            BorderThickness="0"
+            Click="StartChildButton_Click">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="▶" FontSize="22" Margin="0,0,10,0"/>
+                    <TextBlock Text="Запустить дочерний процесс" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="StopChildButton" 
+            Width="280" 
+            Height="55"
+            Background="#F44336" 
+            Foreground="White" 
+            FontWeight="Bold"
+            FontSize="15"
+            BorderThickness="0"
+            Click="StopChildButton_Click" 
+            IsEnabled="False">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="⏹" FontSize="22" Margin="0,0,10,0"/>
+                    <TextBlock Text="Завершить дочерний процесс" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- Лог событий -->
+        <GroupBox Header="Журнал событий" Grid.Row="4" Margin="10,10,10,0">
+            <ListBox x:Name="EventLogListBox" Height="150" 
+                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Foreground="#333" Margin="2"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </GroupBox>
+    </Grid>
+</Window>
